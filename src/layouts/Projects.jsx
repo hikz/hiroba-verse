@@ -68,7 +68,7 @@ export default function Projects (){
                     <div className="flex flex-wrap">
                         <p className="text-3xl font-semibold text-gray-800">{repo.full_name}</p>
                         {/* languages icons */                  
-                            <Icons iconName={repo.language} className="w-6 h-6 mx-2" />          
+                            <Icons iconName={repo.language ?? "default"} className="w-6 h-6 mx-2" />          
                         }
                     </div>
                     <p className="text-gray-600 mt-4">{repo.description ? repo.description : "Lorem ipsum dolor sit amet, consectetur adipiscing elit. In eget nunc vitae nisi faucibus molestie non ullamcorper eros. Vivamus sed nunc sed est sagittis finibus."}</p>

@@ -1,4 +1,4 @@
-import { FaInstagram, FaGithub, FaMedium, FaLinkedin, FaGolang } from "react-icons/fa6";
+import { FaInstagram, FaGithub, FaMedium, FaLinkedin, FaGolang, FaFileCode} from "react-icons/fa6";
 import { FaPython, FaJs, FaPhp, FaJava } from 'react-icons/fa';
 import { SiTypescript, SiRust } from 'react-icons/si';
 import { TbBrandCpp } from "react-icons/tb";
@@ -22,6 +22,7 @@ const icons = {
   "c++": TbBrandCpp,
   go: FaGolang,
   java: FaJava,
+  default: FaFileCode,
 }
 
 
