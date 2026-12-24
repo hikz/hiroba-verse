@@ -5,12 +5,21 @@ import Icons from '../components/Icons';
 
 export default function Projects (){
   const [github, setGithub] = useState(null);
+  const [error, setError] = useState(null);
+  const profileStatus = error ? 'Tidak tersedia' : 'Loading...';
 
   // get data from github API
   useEffect(() => {
+    let active = true;
     getUserAndRepos()
-      .then((data) => setGithub(data))
-      .catch((err) => console.error(err));
+      .then((data) => {
+        if (active) setGithub(data);
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      });
+
+    return () => { active = false; };
   }, []);
   
 
@@ -34,10 +43,10 @@ export default function Projects (){
                 <div className="w-1/2 mt-5 md:w-full">
                     <p className="text-2xl font-semibold text-gray-800 -mb-2 ">{github ? github[0].name : "hikz"}</p>
                     <p className="text-sl text-slate-700">{github ? github[0].login : "Hiroba"} • him/he</p>
-                    <p className="text-md font-bold">🗃️ repos : {github ? github[0].public_repos : "Loading..."}</p>
+                    <p className="text-md font-bold">🗃️ repos : {github ? github[0].public_repos : profileStatus}</p>
                 </div>
                 <div className="w-full text-center">
-                    <p>{github ? github[0].bio : "Loading..."}</p>
+                    <p>{github ? github[0].bio : profileStatus}</p>
                 </div>
             </div>
             
@@ -55,7 +64,7 @@ export default function Projects (){
                     <div className="w-1/2 mt-4 pl-4 ">
                         <p className="text-2xl font-semibold text-gray-800 -mb-2 ">{github ? github[0].name : "hikz"}</p>
                         <p className="text-sl text-slate-700">{github ? github[0].login : "Hiroba"} • him/he</p>
-                        <p className="text-md font-bold">🗃️ repos : {github ? github[0].public_repos : "Loading..."}</p>
+                        <p className="text-md font-bold">🗃️ repos : {github ? github[0].public_repos : profileStatus}</p>
                     </div>
                     <div className="w-full text-center">
                         <p>{github ? github[0].bio : "Menjadi lebih baik lagi"}</p>
@@ -63,7 +72,14 @@ export default function Projects (){
                 </div>
                 
 
-                {github ? github[1].map(repo => (          
+                {error ? (
+                  <p role="alert" className="text-white px-4">
+                    {error}. Silakan coba muat ulang halaman atau lihat langsung di{' '}
+                    <a href="https://github.com/hikz?tab=repositories" target="_blank" rel="noopener noreferrer" className="text-primary underline">GitHub</a>.
+                  </p>
+                ) : github ? (github[1].length === 0 ? (
+                  <p role="status" className="text-white px-4">Belum ada repositori publik.</p>
+                ) : github[1].map(repo => (
                 <div key={repo.id} className="min-w-[320px] max-w-[400px] bg-white p-6 rounded-lg shadow-lg transform transition-all hover:scale-105 md:min-w-[400px]">
                     <div className="flex flex-wrap">
                         <p className="text-3xl font-semibold text-gray-800">{repo.full_name}</p>
@@ -78,7 +94,7 @@ export default function Projects (){
                     </div>
                   
                 </div>
-                )) : "loading..."}
+                ))) : <p role="status" className="text-white px-4">Memuat repositori...</p>}
 
           </div>
         </div>

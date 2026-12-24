@@ -6,6 +6,7 @@
   "homepage": "https://hikz.github.io/hiroba-verse/",
   "scripts": {
     "dev": "vite",
+    "test": "node --test",
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",

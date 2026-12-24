@@ -28,7 +28,8 @@ const icons = {
 
 
 export default function Icons({iconName, className}){
-  const Icon = icons[iconName.toLowerCase()];
+  const name = typeof iconName === 'string' ? iconName.trim().toLowerCase() : 'default';
+  const Icon = Object.hasOwn(icons, name) ? icons[name] : icons.default;
 
   return (
     <>
